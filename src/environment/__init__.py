@@ -11,8 +11,16 @@ from .alpaca_environment import AlpacaEnvironment
 from .binance_environment import BinanceEnvironment
 from .hyperliquid_environment import OnlineHyperliquidEnvironment
 from .hyperliquid_environment import OfflineHyperliquidEnvironment
-from.quickbacktest_environment import QuickBacktestEnvironment
-from .signal_research_environment import SignalResearchEnvironment
+try:
+    from .quickbacktest_environment import QuickBacktestEnvironment
+    from .signal_research_environment import SignalResearchEnvironment
+except ImportError as _e:
+    # These environments depend on the vendored libs/BinanceDatabase package,
+    # which is not shipped with the repository.
+    import warnings
+    warnings.warn(f"Backtest environments unavailable: {_e}")
+    QuickBacktestEnvironment = None
+    SignalResearchEnvironment = None
 from .server import ecp
 
 __all__ = [
