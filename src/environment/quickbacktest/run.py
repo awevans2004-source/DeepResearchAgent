@@ -2,10 +2,8 @@ from pathlib import Path
 import signal
 import sys
 from tracemalloc import start
-from turtle import delay
 from typing import Any, Dict
 from dotenv import load_dotenv
-from duckdb import df
 from matplotlib import pyplot as plt
 load_dotenv(verbose=True)
 root = str(Path(__file__).resolve().parents[1])
